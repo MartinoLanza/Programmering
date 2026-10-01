@@ -7,14 +7,14 @@
 </head>
 <body>
     <script src="http://koda.nu/simple.js">
-      // hej
         // Här är din kod
-        var player = { x: 100, y: 300, size: 20, color: "blue", speed: 4, liv: 300 };
+        var player = { x: 100, y: 300, size: 20, color: "blue", speed: 4, liv: 3 };
 
 var zombie1 = { x: 300, y: 220, speed: 2 };
 var zombie2 = { x: 500, y: 400 };
 var zombie3 = { x: 700, y: 260 };
 var poang = 0
+var textColor
 
 function drawZombie(x, y) {
   rectangle(x + 3, y - 10, 23, 65, "lightgreen");
@@ -34,8 +34,7 @@ function update() {
   drawZombie(zombie3.x, zombie3.y);
 
   circle(player.x, player.y, player.size, player.color);
-  text(400, 50, 24, "Antal liv: " + player.liv, "black")
-
+  
   if (keyboard.right) {
     player.x = player.x + player.speed;
   }
@@ -64,18 +63,32 @@ function update() {
 
   // STEG 2: poäng och GAME OVER kommer här
   if (distance(player, zombie1) < 65) {
-    // text(280, 250, 50, "GAME OVER", "red");
-   // stopUpdate();
    player.liv = player.liv - 1
+   zombie1.x = random(totalWidth)
+   zombie1.x = random(totalHeight)
+
+   if(player.liv == 0) {
+    text(280, 250, 50, "GAME OVER", "red");
+    stopUpdate() 
+    textColor = "red"
+   }
   } else {
     poang = poang + 1;
-    text(20, 70, 24, "Poäng" + poang, "black");
+    text(20, 70, 24, "Poäng " + poang, "black");
     
     if( distance(player, zombie1) < 150 ) {
         text(20, 100, 24, "Zombie nära!", "black")
     }
    }
-   }
+   text(400, 50, 24, "Antal liv: " + player.liv, textColor)
+   if(player.liv == 3) {
+   textColor = "forestgreen"
+    } else if (player.liv == 2) {
+      textColor = "yellow"
+    } else if (player.liv == 1) {
+      textColor = "darkorange"
+    }
+  }
 
 
   </script>
