@@ -10,7 +10,7 @@
         // Här är din kod
         var player = { x: 100, y: 300, size: 20, color: "blue", speed: 4, liv: 3 };
 
-var zombie1 = { x: 300, y: 220, speed: 2 };
+var zombie1 = { x: 300, y: 220, speed: 2.5 };
 var zombie2 = { x: 500, y: 400 };
 var zombie3 = { x: 700, y: 260 };
 var poang = 0
@@ -32,7 +32,6 @@ function update() {
   drawZombie(zombie1.x, zombie1.y);
   drawZombie(zombie2.x, zombie2.y);
   drawZombie(zombie3.x, zombie3.y);
-
   circle(player.x, player.y, player.size, player.color);
   
   if (keyboard.right) {
