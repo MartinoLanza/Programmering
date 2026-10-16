@@ -8,61 +8,78 @@
 <body>
   <script src="http://koda.nu/simple.js">
   
+
   
+  function update() {
+  // fyller bakgrunden med en färg som blandas av tre slumpmässiga färger
+  fill(mixColor(random(256), random(256), random(256)));
+
+updatesPerSecond = 6;
+
   // variabler som används för att bestämma position på canvasen
   var player = { x: random(1, totalWidth), y: random(1, totalHeight)};
   var player2 = { x: random(1, totalWidth), y: random(1, totalHeight)};
   var player3 = { x: random(1, totalWidth), y: random(1, totalHeight)};
   var player4 = { x: random(1, totalWidth), y: random(1, totalHeight)};
+  var player5 = { x: random(1, totalWidth), y: random(1, totalHeight)};
+  var player6 = { x: random(1, totalWidth), y: random(1, totalHeight)};
+  var player7 = { x: random(1, totalWidth), y: random(1, totalHeight)};
   // varje cirkel behöver varsinn variabel så att de får olika positioner på canvasen
   
 
-function update() {
-  // fyller bakgrunden med en färg som blandas av tre slumpmässiga färger
-  fill(mixColor(random(256), random(256), random(256)));
-}
-
-  // ritar cirklar med slumpmässiga färger och storlekar på de slumpmässiga positionerna
+  //ritar cirklar med slumpmässiga färger och storlekar på de slumpmässiga positionerna
   // varje cirkel bildar en stor cirkel
   // Det här är cirkel 1
-  circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-
+   for(var i = 0; i <= 100; i++) {
+    circle(player.x, player.y, random(50, 500), mixColor(random(256), random(256), random(256)));
+   }
 
   // Det här är cirkel 2
-  circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-
+  for(var i = 0; i <= 100; i++) {
+    circle(player2.x, player2.y, random(50, 500), mixColor(random(256), random(256), random(256)));
+   }
 
   // Det här är cirkel 3
-  circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-
+  for(var i = 0; i <= 100; i++) {
+    circle(player3.x, player3.y, random(50, 500), mixColor(random(256), random(256), random(256)));
+   }
 
   // Det här är cirkel 4
-  circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
-  
+  for(var i = 0; i <= 100; i++) {
+    circle(player4.x, player4.y, random(50, 500), mixColor(random(256), random(256), random(256)));
+   }
+  // Det här är cirkel 5
+  for(var j = 0; j < 100; j++) {
+    circle(player5.x, player5.y, random(50, 500), mixColor(random(256), random(256), random(256)));
+  } 
+  // Det här är cirkel 6
+  for(var j = 0; j < 100; j++) {
+    circle(player6.x, player6.y, random(50, 500), mixColor(random(256), random(256), random(256)));
+  } 
+  // Det här är cirkel 7
+  for(var j = 0; j < 100; j++) {
+    circle(player7.x, player7.y, random(50, 500), mixColor(random(256), random(256), random(256)));
+  } 
+var color1 = mixColor(random(256), random(256), random(256));
+var color2 = mixColor(random(256), random(256), random(256));
+
+
+//Gubben I mitten av canvasen
+circle(800, 400, 300, "magenta");
+
+circle(700, 300, 70, color1);
+circle(700, 300, 40, color2);
+
+
+circle(900, 300, 70, color1);
+circle(900, 300, 40, color2);
+
+arc(800, 600, 100, 180, 40, "black");
+
+
+}
+ 
+
 
   </script>
 </body>

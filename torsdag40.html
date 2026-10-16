@@ -8,32 +8,39 @@
 <body>
     <script src="http://koda.nu/simple.js">
         // Här är din kod
-        var player = { x: 100, y: 300, size: 20, color: "blue", speed: 4, liv: 3 };
+        var player = { x: 100, y: 300, size: 20, color: "blue", speed: 60 };
 
-var zombie1 = { x: 300, y: 220, speed: 2.5 };
-var zombie2 = { x: 500, y: 400 };
+var zombie1 = { x: 300, y: 220, speed: 1 };
+var zombie2 = { x: 500, y: 400, speed: 2 };
 var zombie3 = { x: 700, y: 260 };
-var poang = 0
-var textColor
+var poang = 0;
+
+// STEG 1 - Skriv koden här...
 
 function drawZombie(x, y) {
-  rectangle(x + 3, y - 10, 23, 65, "lightgreen");
-  rectangle(x + 3, y - 25, 23, 65, "gray");
-  circle(x + 15, y - 40, 20, "lightgreen");
-  circle(x, y - 40, 3, "red");
-  rectangle(x - 35, y - 20, 30, 14, "lightgreen");
-  rectangle(x - 20, y - 20, 30, 14, "gray");
+  save();
+  translate(x, y);
+  rectangle(3, -10, 23, 65, "lightgreen");
+  rectangle(3, -25, 23, 65, "gray");
+  circle(15, -40, 20, "lightgreen");
+  circle(0, -40, 3, "red");
+  rectangle(-35, -20, 30, 14, "lightgreen");
+  rectangle(-20, -20, 30, 14, "gray");
+  restore();
 }
-
+updatesPerSecond = 30;
 function update() {
   clearScreen();
   text(20, 30, 24, "Zombiespelet", "black");
 
+  fill("lightblue");
+
   drawZombie(zombie1.x, zombie1.y);
   drawZombie(zombie2.x, zombie2.y);
   drawZombie(zombie3.x, zombie3.y);
+
   circle(player.x, player.y, player.size, player.color);
-  
+
   if (keyboard.right) {
     player.x = player.x + player.speed;
   }
@@ -60,35 +67,49 @@ function update() {
     zombie1.y = zombie1.y - zombie1.speed;
   }
 
-  // STEG 2: poäng och GAME OVER kommer här
   if (distance(player, zombie1) < 65) {
-   player.liv = player.liv - 1
-   zombie1.x = random(totalWidth)
-   zombie1.x = random(totalHeight)
-
-   if(player.liv == 0) {
+    rectangle(280, 200, 365, 60, "black");
     text(280, 250, 50, "GAME OVER", "red");
-    stopUpdate() 
-    textColor = "red"
-   }
+    stopUpdate();
   } else {
     poang = poang + 1;
-    text(20, 70, 24, "Poäng " + poang, "black");
-    
-    if( distance(player, zombie1) < 150 ) {
-        text(20, 100, 24, "Zombie nära!", "black")
-    }
-   }
-   text(400, 50, 24, "Antal liv: " + player.liv, textColor)
-   if(player.liv == 3) {
-   textColor = "forestgreen"
-    } else if (player.liv == 2) {
-      textColor = "yellow"
-    } else if (player.liv == 1) {
-      textColor = "darkorange"
-    }
+    rectangle(0, 0, totalWidth, 60, "white");
+    text(20, 50, 24, "Poäng: " + poang, "black");
   }
 
+  if (zombie2.x < player.x) {
+    zombie2.x = zombie2.x + zombie2.speed;
+  }
+  if (zombie2.x > player.x) {
+    zombie2.x = zombie2.x - zombie2.speed;
+  }
+  if (zombie2.y < player.y) {
+    zombie2.y = zombie2.y + zombie2.speed;
+  }
+  if (zombie2.y > player.y) {
+    zombie2.y = zombie2.y - zombie2.speed;
+  }
+
+  if (distance(player, zombie2) < 65) {
+    rectangle(280, 200, 365, 60, "black");
+    text(280, 250, 50, "GAME OVER", "red");
+    stopUpdate();
+  } else {
+    poang = poang + 1;
+  }
+
+  // STEG 2: loopen som ritar och kollar enemies kommer här
+var enemies = [
+  { x: random(100, 700), y: 550 },
+  { x: random(100, 700), y: 550 },
+  { x: random(100, 700), y: 550 },
+  { x: random(100, 700), y: 550 },
+  { x: random(100, 700), y: 550 }
+];
+
+
+
+}
 
   </script>
 </body>
