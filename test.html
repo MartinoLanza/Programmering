@@ -7,6 +7,21 @@
 </head>
 <body>
     <script src="http://www.koda.nu/simple.js">
+        //Jag skriver min kod, jag sparar min kod och jag kör min kod i webbläsaren. 
+        //Min programmering kan användas för att skapa spel, animationer och interaktiva upplevelser på webben. Om den utvecklas kan den även användas för att skapa appar och programvara för olika plattformar. Om den utvecklas ännu mer kan den användas för att skapa avancerade system och artificiell intelligens. Osv osv.
+        //Jag tycker att integritet är den viktigaste samhällsfrågan till programmering för att integritet det är en mänsklig rättighet att ha sin personliga information skyddad.
+
+        // Microsoft Excel lanserades 1985 och används för att skapa kalkyler och hantera budgetar. Det är ett kraftfullt verktyg för att analysera data och skapa rapporter. Excel har hjälp både stora och små företag att effektivisera sin verksamhet, men Excel har också legat bakom stora finansiella misstag på grund av enkla formelfel i stora samhällsprojekt.
+        
+       // algoritmisk bias kan orsaka problem i samhället genom att förstärka fördomar och uppmuntra diskriminering. Till exempel kan algoritmer användas för att fatta beslut om anställningar, vilket kan leda till att vissa grupper missgynnas och inte får T. ex. jobb. 
+
+       // 
+
+
+
+
+
+
 
         // var x1 = 100
         // var x2 = 400
@@ -33,10 +48,10 @@
             x: totalWidth / 2, 
             y: totalHeight / 2,
             size: 10, 
-            color: "Yellow",
+            color: "green",
             speedX: 2,
-            speedY: 0,
-            directionX: -1,
+            speedY: 2,
+            directionX: 1,
             directionY: 1
         }
         
@@ -50,9 +65,20 @@
             directionX: 1,
             directionY: 1
         }
+        var player2 = {
+            x: totalWidth / 2, 
+            y: totalHeight ,
+            size: 40, 
+            color: "Red",
+            speedX: 2,
+            speedY: 5,
+            directionX: 1,
+            directionY: 1
+        }
+
         function update() {
             clearScreen();
-            fill("black")
+            // fill(mixColor(0,0,0)) 
             rectangle(totalWidth/4, 30, totalWidth/2, 30, "blue");
             rectangle(totalWidth/4, totalHeight - 60, totalWidth/2, 30, "blue");
             rectangle(totalWidth/4, 30, 30, totalHeight - 60, "blue");
@@ -60,50 +86,59 @@
             
             rectangle(totalWidth/4 + 35, player1.y, 10, 80, "red");
             
+            rectangle(totalWidth - totalWidth/4 - 45, player2.y, 10, 80, "red");
+            
             // circle(player.x, player.y, player.size, player.color);
             rectangle(player.x, player.y, player.size, player.size, player.color);
             player.x += player.speedX * player.directionX;
             player.y += player.speedY * player.directionY;
 
             if (player.x + player.size > totalWidth - totalWidth/4 - 30) {
-                player.directionX = -1;
-                console.log("Kollision med vägg");
+                //player.directionX = -1;
+                player.x = totalWidth / 2
+                player.y = totalHeight / 2
             }
 
             if (player.x < totalWidth/4 + 30) {
                 // player.directionX = 1;
                 player.x = totalWidth / 2
+                player.y = totalHeight / 2
             }
             
            
-            if (player.y + player.size > totalHeight - 61) {
+            if (player.y + player.size > totalHeight - 60) {
                 player.directionY = -1;
             }
         
-            if (player.y - player.size < 61) {
+            if (player.y - player.size < 60) {
                 player.directionY = 1;
             }
 
             //player1
-            if(player1.y + 200 > totalHeight - 60) {
-                player1.y = totalHeight - 60 - 200;
+            if(player1.y + 80 > totalHeight - 60) {
+                player1.y = totalHeight - 60 - 80;
             }            
             
-            if(player1.y + 200 < 60 + 200) {
+            if(player1.y + 35 < 60 + 35) {
                 player1.y = 60;
             }            
             
-            
-            
-            //Boost
-            
-            if (keyboard.right || keyboard.d) {
-                player.x = player.x + player.speedX;
+            //player2
+            if(player2.y + 80 > totalHeight - 60) {
+                player2.y = totalHeight - 60 - 80;
             }
+            
+            if(player2.y + 80 < 60 + 80) {
+                player2.y = 60
+            }            
+            
+            // if (keyboard.right || keyboard.d) {
+            //     player.x = player.x + player.speedX;
+            // }
 
-            if (keyboard.left || keyboard.a) {
-                player.x = player.x - player.speedX;
-            }
+            // if (keyboard.left || keyboard.a) {
+            //     player.x = player.x - player.speedX;
+            // }
             
             //kontroller
             if (keyboard.w) {
@@ -114,15 +149,35 @@
                 player1.y = player1.y + player1.speedY;
             }
 
+            if (keyboard.up) {
+                player2.y = player2.y - player2.speedY;
+            }
+
+            if (keyboard.down) {
+                player2.y = player2.y + player2.speedY;
+            }
+
             // 30 200
 
-            if (player.x < totalWidth/4 + 45 && player.y > player1.y - 10 && player.y < player1.y + 200) {
+            //if (player.x < totalWidth/4 + 45 && player.y > player1.y - 10 && player.y < player1.y + 80) {
                 // player.speedX = - player.speedX * 1.1;
-                player.directionX = 1;
-                player.speedX = player.speedX *1.1;
-                console.log("Kollision med player1");
+                //player.directionX = 1;
+                //player.speedX = player.speedX *1.1;
+                //console.log("Kollision med player1");
+            //}
+            
+            // console.log(getPixel(player.x, player.y).blue)
+            
+            if(getPixel(player.x + 5, player.y).red != 0 && player.x > totalWidth/2) {
+                player.directionX = -1
+                player.speedX = player.speedX * 1.1;
+                console.log("Höger")
             }
-        
+            if(getPixel(player.x - 5, player.y).red != 0 && player.x < totalWidth/2) {
+                player.directionX = 1
+                player.speedX = player.speedX * 1.1;
+                console.log("Vänster")
+            }
 
 
             // if(keyboard.right)
@@ -142,7 +197,15 @@
             // }
 
 
-            
+            // function calc(a,b) {
+            //     return a * b
+            // }
+
+            // console.log(calc(1,2))
+
+
+            // om player.x är större än totalWidth / 2 och getPixel stämmer, kör en kod
+            // om player.x är mindre än totalWidth / 2 och getPixel stämmer, kör en annan kod 
             
         }
         
