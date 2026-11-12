@@ -60,14 +60,14 @@
             y: totalHeight / 2,
             size: 40, 
             color: "Red",
-            speedX: 2,
+            speedX: 5,
             speedY: 5,
             directionX: 1,
             directionY: 1
         }
         var player2 = {
             x: totalWidth / 2, 
-            y: totalHeight ,
+            y: totalHeight / 2,
             size: 40, 
             color: "Red",
             speedX: 2,
@@ -75,10 +75,13 @@
             directionX: 1,
             directionY: 1
         }
+        var Player1Score = 0
+        var Player2Score = 0
+        
 
         function update() {
             clearScreen();
-            // fill(mixColor(0,0,0)) 
+            fill(mixColor(0,0,0)) 
             rectangle(totalWidth/4, 30, totalWidth/2, 30, "blue");
             rectangle(totalWidth/4, totalHeight - 60, totalWidth/2, 30, "blue");
             rectangle(totalWidth/4, 30, 30, totalHeight - 60, "blue");
@@ -87,6 +90,9 @@
             rectangle(totalWidth/4 + 35, player1.y, 10, 80, "red");
             
             rectangle(totalWidth - totalWidth/4 - 45, player2.y, 10, 80, "red");
+            
+            text(50, 50, 20, "Player 1 Score: " + Player1Score, "white");
+            text(totalWidth - 300, 50, 20, "Player 2 Score: " + Player2Score, "white");
             
             // circle(player.x, player.y, player.size, player.color);
             rectangle(player.x, player.y, player.size, player.size, player.color);
@@ -97,12 +103,16 @@
                 //player.directionX = -1;
                 player.x = totalWidth / 2
                 player.y = totalHeight / 2
+                player.speedX = 2;
+                Player1Score = Player1Score + 1
             }
 
             if (player.x < totalWidth/4 + 30) {
                 // player.directionX = 1;
                 player.x = totalWidth / 2
                 player.y = totalHeight / 2
+                player.speedX = 2;
+                Player2Score = Player2Score + 1
             }
             
            
@@ -132,9 +142,7 @@
                 player2.y = 60
             }            
             
-            // if (keyboard.right || keyboard.d) {
-            //     player.x = player.x + player.speedX;
-            // }
+             
 
             // if (keyboard.left || keyboard.a) {
             //     player.x = player.x - player.speedX;
@@ -157,6 +165,8 @@
                 player2.y = player2.y + player2.speedY;
             }
 
+            
+
             // 30 200
 
             //if (player.x < totalWidth/4 + 45 && player.y > player1.y - 10 && player.y < player1.y + 80) {
@@ -168,7 +178,7 @@
             
             // console.log(getPixel(player.x, player.y).blue)
             
-            if(getPixel(player.x + 5, player.y).red != 0 && player.x > totalWidth/2) {
+            if(getPixel(player.x + 15, player.y).red != 0 && player.x > totalWidth/2) {
                 player.directionX = -1
                 player.speedX = player.speedX * 1.1;
                 console.log("Höger")
