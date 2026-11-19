@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="http://www.koda.nu/simple.js">
+  
+  var player = {
+            x: totalWidth / 2, 
+            y: totalHeight - 75,
+            size: 20, 
+            speedX: 1,
+            speedY: 2,
+            directionX: 1,
+            directionY: 1
+        }   
+    
+ 
+//910
+function update() {
+    
+    //Spelplanen
+    fill("black");
+    rectangle( 425, 50, 850, 20, "blue");
+    rectangle( 425, totalHeight - 50, 850, 20, "blue");
+    rectangle( 425, 50, 20, totalHeight - 100, "blue");
+    rectangle( totalWidth - 445, 50, 20, totalHeight - 100, "blue");
+    rectangle( 750, 700, 200, 20, "blue");
+    rectangle( 840, 700, 20, 100, "blue");
+    rectangle( 640, 700, 20, 100, "blue");
+    rectangle( 1040, 700, 20, 100, "blue");
+    rectangle( 910, 780, totalWidth/2 - 555, 20, "blue");
+    rectangle( 750, 550, 200, 20, "blue");
+    rectangle( 750, 550, 20, 100, "blue");
+
+    //Spelaren
+    circle( player.x, player.y, player.size, "yellow");
+    player.y += player.speedY * player.directionY
+    player.x += player.speedX * player.directionX
+        
+    
+    if (keyboard.w) {
+        player.directionY = -1
+    }
+
+    if (keyboard.a) {
+        player.directionX = -1
+    }
+
+    if (keyboard.s) {
+        player.directionY = 1
+    }
+
+    if (keyboard.d) {
+        player.directionX = 1
+    }
+
+    if(getPixel(player.x - 5, player.y).blue != 0 && player.x < totalWidth/2) {
+                player.directionX = 0
+                player.directionY = 0
+            }
+    
+    
+    
+    
+
+    
+}
+
+
+
+
+
+</script>
+</body>
+</html>
