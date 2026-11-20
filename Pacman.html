@@ -12,14 +12,13 @@
             x: totalWidth / 2, 
             y: totalHeight - 75,
             size: 20, 
-            speedX: 1,
+            speedX: 2,
             speedY: 2,
             directionX: 1,
             directionY: 1
         }   
     
  
-//910
 function update() {
     
     //Spelplanen
@@ -28,17 +27,19 @@ function update() {
     rectangle( 425, totalHeight - 50, 850, 20, "blue");
     rectangle( 425, 50, 20, totalHeight - 100, "blue");
     rectangle( totalWidth - 445, 50, 20, totalHeight - 100, "blue");
-    rectangle( 750, 700, 200, 20, "blue");
-    rectangle( 840, 700, 20, 100, "blue");
-    rectangle( 640, 700, 20, 100, "blue");
-    rectangle( 1040, 700, 20, 100, "blue");
+    rectangle( 750, 710, 200, 20, "blue");
+    rectangle( 840, 710, 20, 90, "blue");
+    rectangle( 690, 710, 20, 90, "blue");
+    rectangle( 1000, 710, 20, 90, "blue");
     rectangle( 910, 780, totalWidth/2 - 555, 20, "blue");
     rectangle( 750, 550, 200, 20, "blue");
     rectangle( 750, 550, 20, 100, "blue");
+    rectangle( 495, 780, totalWidth/2 - 555, 20, "blue");
 
-    //Spelaren
+
+    //Spelaren och spelarens kontroller
     circle( player.x, player.y, player.size, "yellow");
-    player.y += player.speedY * player.directionY
+    player.y += player.speedY * player.directionY 
     player.x += player.speedX * player.directionX
         
     
@@ -58,14 +59,36 @@ function update() {
         player.directionX = 1
     }
 
-    if(getPixel(player.x - 5, player.y).blue != 0 && player.x < totalWidth/2) {
-                player.directionX = 0
-                player.directionY = 0
-            }
-    
-    
-    
-    
+    if(getPixel(player.x - 26, player.y).blue != 0 && player.x < 475) {
+                player.x = 470
+    } 
+    if(getPixel(player.x, player.y - 26).blue != 0 && player.y < totalHeight - 75 && player.y > totalHeight - 100) {
+                player.y = totalHeight - 75
+    }            
+    if(getPixel(player.x, player.y + 26).blue != 0 && player.y >= totalHeight - 75) {
+                player.y = totalHeight - 75
+    }
+    if(getPixel(player.x + 26, player.y).blue != 0 && player.x < totalWidth - 445 && player.x > totalWidth - 470) {
+                player.x = totalWidth - 470
+    }
+    if(getPixel(player.x, player.y - 26).blue != 0 && player.y < 101) {
+                player.y = 95
+    }
+    if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 780 && player.y > 755) {
+        player.y = 755
+    }
+    if(getPixel(player.x + 26, player.y).blue != 0 && player.x < 910 && player.x > 885) {
+                player.x = 885
+    }    
+    if(getPixel(player.x + 26, player.y).blue !=0 && player.x < 840 && player.x > 815) {
+        player.x = 815
+    }
+    if(getPixel(player.x - 26, player.y).blue !=0 && player.x > 860 && player.x < 885) {
+        player.x = 885
+    }
+    if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 570 && player.y < 595) {
+        player.y = 595
+    }
 
     
 }
