@@ -21,7 +21,7 @@
  
 function update() {
     
-    //Spelplanen
+    //Spelplanen, Spelplanen är 1700 pixlar bred
     fill("black");
     rectangle( 425, 50, 850, 20, "blue");
     rectangle( 425, totalHeight - 50, 850, 20, "blue");
@@ -29,13 +29,14 @@ function update() {
     rectangle( totalWidth - 445, 50, 20, totalHeight - 100, "blue");
     rectangle( 750, 710, 200, 20, "blue");
     rectangle( 840, 710, 20, 90, "blue");
-    rectangle( 690, 710, 20, 90, "blue");
+    rectangle( 680, 710, 20, 90, "blue");
     rectangle( 1000, 710, 20, 90, "blue");
     rectangle( 910, 780, totalWidth/2 - 555, 20, "blue");
     rectangle( 750, 570, 200, 20, "blue");
     rectangle( 840, 570, 20, 90, "blue");
     rectangle( 495, 780, totalWidth/2 - 555, 20, "blue");
-
+    rectangle( 910, 640, 110, 20, "blue");
+    rectangle( 680, 640, 110, 20, "blue");
 
     //Spelaren och spelarens kontroller
     circle( player.x, player.y, player.size, "yellow");
@@ -94,6 +95,42 @@ function update() {
     }
    if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 710 && player.y > 685) {
         player.y = 685
+   }
+   if(getPixel(player.x - 26, player.y).blue !=0 && player.x > 790 && player.x < 815) {
+        player.x = 815
+   }
+   if(getPixel(player.x - 26, player.y).blue !=0 && player.x > 700 && player.x < 725) {
+        player.x = 725
+   }
+   if(getPixel(player.x + 26, player.y).blue !=0 && player.x < 680 && player.x > 655) {
+        player.x = 655
+   }
+   if(getPixel(player.x + 26, player.y).blue !=0 && player.x < 750 && player.x > 725) {
+        player.x = 725
+   }
+   if(getPixel(player.x + 26, player.y).blue !=0 && player.x < 495 && player.x > 470) {
+        player.x = 470
+   }
+   if(getPixel(player.x + 26, player.y).blue !=0 && player.x < 1000 && player.x > 975) {
+        player.x = 975
+   }
+   if(getPixel(player.x - 26, player.y).blue !=0 && player.x > 950 && player.x < 975) {
+        player.x = 975
+   }
+   if(getPixel(player.x - 26, player.y).blue !=0 && player.x > 1020 && player.x < 1045) {
+    player.x = 1045
+   }
+   if(getPixel(player.x - 26, player.y).blue !=0 && player.x < 1230 && player.x > 1205) {
+    player.x = 1230
+   }
+   if(getPixel(player.x, player.y - 26).blue !=0 && player.y < 685 && player.y > 660) {
+    player.y = 685
+   }
+   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 640 && player.y > 615) {
+    player.y = 615
+   }
+   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 570 && player.y > 545) {
+    player.y = 545
    }
 
 }
