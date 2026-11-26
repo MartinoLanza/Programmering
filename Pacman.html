@@ -32,8 +32,8 @@ function update() {
     rectangle( 690, 710, 20, 90, "blue");
     rectangle( 1000, 710, 20, 90, "blue");
     rectangle( 910, 780, totalWidth/2 - 555, 20, "blue");
-    rectangle( 750, 550, 200, 20, "blue");
-    rectangle( 750, 550, 20, 100, "blue");
+    rectangle( 750, 570, 200, 20, "blue");
+    rectangle( 840, 570, 20, 90, "blue");
     rectangle( 495, 780, totalWidth/2 - 555, 20, "blue");
 
 
@@ -86,15 +86,17 @@ function update() {
     if(getPixel(player.x - 26, player.y).blue !=0 && player.x > 860 && player.x < 885) {
         player.x = 885
     }
-    if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 570 && player.y < 595) {
-        player.y = 595
+    if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 580 && player.y < 615) {
+        player.y = 615
     }
+    if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 730 && player.y < 755 ) {
+        player.y = 755
+    }
+   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 710 && player.y > 685) {
+        player.y = 685
+   }
 
-    
 }
-
-
-
 
 
 </script>
