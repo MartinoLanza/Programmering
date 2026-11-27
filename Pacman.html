@@ -45,10 +45,17 @@ function update() {
     rectangle( 1070, 640, 70, 20, "blue");
     rectangle( 490, 310, 140, 280, "blue");
     rectangle( 490, 330, 120, 240, "black"); 
-    rectangle( 680, 500, 20, 90, "blue");
+    rectangle( 680, 475, 20, 115, "blue");
     rectangle( 1070, 310, 140, 280, "blue");
     rectangle( 1090, 330, 140, 240, "black");
-    rectangle( 1000, 500, 20, 90, "blue");
+    rectangle( 1000, 475, 20, 115, "blue"); 
+    rectangle( 1070, 425, 500, 50, "black");
+    rectangle( 490, 425, 140, 50, "black");
+    rectangle( -100, 405, 730, 90, "blue");
+    rectangle( -100, 425, 730, 50, "black");
+    rectangle( 1090, 405, 840, 90, "blue");
+    rectangle( 1090, 425, 740, 50, "black");
+    
 
     //Spelaren och spelarens kontroller
     circle( player.x, player.y, player.size, "yellow");
@@ -58,18 +65,22 @@ function update() {
     
     if (keyboard.w) {
         player.directionY = -1
+        player.directionX = 0
     }
 
     if (keyboard.a) {
         player.directionX = -1
+        player.directionY = 0
     }
 
     if (keyboard.s) {
         player.directionY = 1
+        player.directionX = 0
     }
 
     if (keyboard.d) {
         player.directionX = 1
+        player.directionY = 0
     }
 
     if(getPixel(player.x - 26, player.y).blue != 0 && player.x > 490 && player.x < 535) {
@@ -162,12 +173,29 @@ function update() {
    if(getPixel(player.x + 26, player.y).blue !=0 && player.x < 1140 && player.x > 1115) {
         player.x = 1115
    }
-   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 500 && player.y > 475) {
-        player.y = 475
+   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 475 && player.y > 450) {
+        player.y = 450
    }
    if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 310 && player.y > 285) {
         player.y = 285
    }
+   if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 425 && player.y < 450) {
+        player.y = 450
+   }
+   
+   
+   
+   if(player.x > 1800) {
+    player.x = 0
+    player.y = 450
+    player.directionY = 0
+   }
+   if(player.x < 0) {
+    player.x = 1800
+    player.y = 450
+    player.directionY = 0
+   }
+
 
 
 }
