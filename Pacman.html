@@ -17,7 +17,17 @@
             directionX: 1,
             directionY: 1
         }   
-    
+ 
+  var enemy1 = {
+            x: 850,
+            y: 450,
+            size: 20,
+            speedX: 1.1,
+            speedY: 1.1,
+            directionX: 1,
+            directionY: 1
+  }
+
  
 function update() {
     updatesPerSecond = 60;
@@ -55,6 +65,26 @@ function update() {
     rectangle( -100, 425, 730, 50, "black");
     rectangle( 1090, 405, 840, 90, "blue");
     rectangle( 1090, 425, 740, 50, "black");
+    rectangle( 750, 380, 200, 140, "blue");
+    rectangle( 770, 400, 160, 100, "black");
+    rectangle( 680, 240, 20, 185, "blue");
+    rectangle( 680, 310, 110, 20, "blue");
+    rectangle( 840, 240, 20, 90, "blue");
+    rectangle( 750, 240, 200, 20, "blue");
+    rectangle( 1000, 240, 20, 185, "blue");
+    rectangle( 910, 310, 110, 20, "blue");
+    rectangle( 560, 240, 70, 20, "blue");
+    rectangle( 1070, 240, 70, 20, "blue");
+    rectangle( 560, 120, 70, 70, "blue");
+    rectangle( 580, 140, 30, 30, "black");
+    rectangle( 840, 70, 20, 120, "blue");
+    rectangle( 680, 120, 110, 70, "blue");
+    rectangle( 700, 140, 70, 30, "black");
+    rectangle( 1070, 120, 70, 70, "blue");
+    rectangle( 1090, 140, 30, 30, "black");
+    rectangle( 910, 120, 110, 70, "blue");
+    rectangle( 930, 140, 70, 30, "black");
+    rectangle( 805, 380, 90, 20, "red");
     
 
     //Spelaren och spelarens kontroller
@@ -182,6 +212,30 @@ function update() {
    if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 425 && player.y < 450) {
         player.y = 450
    }
+   if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 520 && player.y < 545) {
+        player.y = 545
+   }
+   if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 330 && player.y < 355) {
+        player.y = 355
+   }
+   if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 260 && player.y < 285) {
+        player.y = 285
+   }
+   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 240 && player.y > 215) {
+        player.y = 215
+   }
+   if(getPixel(player.x, player.y - 26).blue !=0 && player.y > 190 && player.y < 215) {
+        player.y = 215
+   }
+   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 120 && player.y > 95) {
+        player.y = 95
+   }
+   if(getPixel(player.x, player.y + 26).blue !=0 && player.y < 380 && player.y > 355) {
+        player.y = 355
+   }
+   if(getPixel(player.x, player.y + 26).red !=0 && player.y < 380 && player.y > 355) {
+        player.y = 355
+   }
    
    
    
@@ -198,8 +252,161 @@ function update() {
 
 
 
-}
 
+
+   circle(enemy1.x, enemy1.y, enemy1.size, "red");
+
+   if (enemy1.x < player.x) {
+     enemy1.x = enemy1.x + enemy1.speedX * enemy1.directionX
+   }
+   if (enemy1.x > player.x) {
+     enemy1.x = enemy1.x - enemy1.speedX * enemy1.directionX
+   }
+   if (enemy1.y > player.y) {
+     enemy1.y = enemy1.y - enemy1.speedY * enemy1.directionY
+   }
+   if (enemy1.y < player.y) {
+     enemy1.y = enemy1.y + enemy1.speedY * enemy1.directionY
+   }
+
+
+
+
+
+   if(getPixel(enemy1.x - 26, enemy1.y).blue != 0 && enemy1.x > 490 && enemy1.x < 535) {
+                enemy1.x = 535
+    } 
+    if(getPixel(enemy1.x, enemy1.y - 26).blue != 0 && enemy1.y < 825 && enemy1.y > 800) {
+                enemy1.y = 825
+    }            
+    if(getPixel(enemy1.x, enemy1.y + 26).blue != 0 && enemy1.y >= 825) {
+                enemy1.y = 825
+    }
+    if(getPixel(enemy1.x + 26, enemy1.y).blue != 0 && enemy1.x < 1190 && enemy1.x > 1165) {
+                enemy1.x = 1165
+    }
+    if(getPixel(enemy1.x, enemy1.y - 26).blue != 0 && enemy1.y < 101) {
+                enemy1.y = 95
+    }
+    if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 780 && enemy1.y > 755) {
+        enemy1.y = 755
+    }
+    if(getPixel(enemy1.x + 26, enemy1.y).blue != 0 && enemy1.x < 910 && enemy1.x > 885) {
+                enemy1.x = 885
+    }    
+    if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 840 && enemy1.x > 815) {
+        enemy1.x = 815
+    }
+    if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 860 && enemy1.x < 885) {
+        enemy1.x = 885
+    }
+    if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y > 580 && enemy1.y < 615) {
+        enemy1.y = 615
+    }
+    if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y > 730 && enemy1.y < 755 ) {
+        enemy1.y = 755
+    }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 710 && enemy1.y > 685) {
+        enemy1.y = 685
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 790 && enemy1.x < 815) {
+        enemy1.x = 815
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 700 && enemy1.x < 725) {
+        enemy1.x = 725
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 680 && enemy1.x > 655) {
+        enemy1.x = 655
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 750 && enemy1.x > 725) {
+        enemy1.x = 725
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 560 && enemy1.x > 535) {
+        enemy1.x = 535
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 1000 && enemy1.x > 975) {
+        enemy1.x = 975
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 950 && enemy1.x < 975) {
+        enemy1.x = 975
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 1020 && enemy1.x < 1045) {
+        enemy1.x = 1045
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x < 1165 && enemy1.x > 1140) {
+        enemy1.x = 1165
+   }
+   if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y < 685 && enemy1.y > 660) {
+        enemy1.y = 685
+   }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 640 && enemy1.y > 615) {
+        enemy1.y = 615
+   }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 570 && enemy1.y > 545) {
+        enemy1.y = 545
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 610 && enemy1.x > 585) {
+        enemy1.x = 585
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 630 && enemy1.x < 655) {
+        enemy1.x = 655
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 560 && enemy1.x < 585) {
+        enemy1.x = 585
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 1070 && enemy1.x > 1045) {
+        enemy1.x = 1045
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && enemy1.x > 1090 && enemy1.x < 1115) {
+        enemy1.x = 1115
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && enemy1.x < 1140 && enemy1.x > 1115) {
+        enemy1.x = 1115
+   }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 475 && enemy1.y > 450) {
+        enemy1.y = 450
+   }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 310 && enemy1.y > 285) {
+        enemy1.y = 285
+   }
+   if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y > 425 && enemy1.y < 450) {
+        enemy1.y = 450
+   }
+   if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y > 520 && enemy1.y < 545) {
+        enemy1.y = 545
+   }
+   if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y > 330 && enemy1.y < 355) {
+        enemy1.y = 355
+   }
+   if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y > 260 && enemy1.y < 285) {
+        enemy1.y = 285
+   }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 240 && enemy1.y > 215) {
+        enemy1.y = 215
+   }
+   if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.y > 190 && enemy1.y < 215) {
+        enemy1.y = 215
+   }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 120 && enemy1.y > 95) {
+        enemy1.y = 95
+   }
+   if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 380 && enemy1.y > 355) {
+        enemy1.y = 355
+   }
+
+   if(enemy1.x > 1800) {
+    enemy1.x = 0
+    enemy1.y = 450
+    enemy1.directionY = 0
+   }
+   if(enemy1.x < 0) {
+    enemy1.x = 1800
+    enemy1.y = 450
+    enemy1.directionY = 0
+   }
+
+
+}
 
 </script>
 </body>
