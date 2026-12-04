@@ -22,15 +22,26 @@
             x: 850,
             y: 450,
             size: 20,
-            speedX: 1.1,
-            speedY: 1.1,
+            speedX: 1.01,
+            speedY: 1.01,
             directionX: 1,
             directionY: 1
   }
 
+  var time = 0
+
+  
+  
+
  
 function update() {
     updatesPerSecond = 60;
+    
+    //timer som tickar sekundvis
+    if (player.speedX = 1) {
+     console.log ("timer", time += 0.1 * 0.1)
+      }
+    
     //Spelplanen, Spelplanen är 1700 pixlar bred och 900 pixlar hög 
     fill("black");
     rectangle( 490, 50, 700, 20, "blue");
@@ -85,6 +96,7 @@ function update() {
     rectangle( 910, 120, 110, 70, "blue");
     rectangle( 930, 140, 70, 30, "black");
     rectangle( 805, 380, 90, 20, "red");
+    
     
 
     //Spelaren och spelarens kontroller
@@ -256,19 +268,23 @@ function update() {
 
    circle(enemy1.x, enemy1.y, enemy1.size, "red");
 
-   if (enemy1.x < player.x) {
-     enemy1.x = enemy1.x + enemy1.speedX * enemy1.directionX
-   }
-   if (enemy1.x > player.x) {
-     enemy1.x = enemy1.x - enemy1.speedX * enemy1.directionX
-   }
-   if (enemy1.y > player.y) {
-     enemy1.y = enemy1.y - enemy1.speedY * enemy1.directionY
-   }
-   if (enemy1.y < player.y) {
-     enemy1.y = enemy1.y + enemy1.speedY * enemy1.directionY
-   }
+   
+   
+   
+   
+   
+   if (distance(player, enemy1) < 35) {
+     text(760, 560, 25, "GAME OVER", "red");
+     stopUpdate();
+   } 
 
+   if (time > 3 && time < 3.5) {
+     enemy1.y = 355
+   } 
+
+   enemy1.x += enemy1.speedX * enemy1.directionX;
+   enemy1.y += enemy1.speedY * enemy1.directionY;
+   
 
 
 
@@ -393,6 +409,44 @@ function update() {
    if(getPixel(enemy1.x, enemy1.y + 26).blue !=0 && enemy1.y < 380 && enemy1.y > 355) {
         enemy1.y = 355
    }
+   if(getPixel(enemy1.x, enemy1.y + 26).red !=0 && enemy1.y > 355 && enemy1.y < 380) {
+        enemy1.y = 355
+   }
+   if(getPixel(enemy1.x, enemy1.y - 26).red !=0 && enemy1.y > 400 && enemy1.y < 425) {
+        enemy1.y = 425
+   }
+   
+   
+   
+    
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && getPixel(enemy1.x, enemy1.y + 26).blue !=0) {
+     enemy1.directionX = 1
+     enemy1.directionY = 0
+   }
+   if(getPixel(enemy1.x - 26, enemy1.y).blue !=0 && getPixel(enemy1.x, enemy1.y - 26).blue !=0) {
+     enemy1.directionY = 1
+     enemy1.directionX = 0
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && getPixel(enemy1.x, enemy1.y - 26).blue !=0) {
+     enemy1.directionX = 0
+     enemy1.directionY = 1
+   }
+   if(getPixel(enemy1.x + 26, enemy1.y).blue !=0 && getPixel(enemy1.x, enemy1.y + 26).blue !=0) {
+     enemy1.directionY = 1
+     enemy1.directionX = 0
+   }
+   
+   
+   if(getPixel(enemy1.x, enemy1.y - 26).blue !=0 && enemy1.directionY == 1) {
+     enemy1.directionX = 1
+     enemy1.directionY = 0
+
+   }
+  
+   
+
+
+   
 
    if(enemy1.x > 1800) {
     enemy1.x = 0
